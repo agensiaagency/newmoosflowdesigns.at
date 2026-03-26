@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+    --accent-green: 125 24% 54%; /* #6BA86F */
+    --input-bg: #ffffff;
+    --input-border: #d1d5db;
+    
+    /* shadcn/ui core variables matching Moos Flow Design aesthetic */
+    --background: 0 0% 100%;
+    --foreground: 220 30% 10%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 10%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 10%;
+    
+    --primary: 125 24% 54%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 220 30% 10%;
+    
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    --accent: 125 24% 54%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 125 24% 54%;
+    
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #242424;
+    --text-primary: #f5f0eb;
+    --text-secondary: #c8c2ba;
+    --text-muted: #8a8480;
+    --accent-green: 125 30% 55%; 
+    --input-bg: #2a2a2a;
+    --input-border: #3a3a3a;
+    
+    /* shadcn/ui variables */
+    --background: 0 0% 10%;
+    --foreground: 40 20% 95%;
+    
+    --card: 0 0% 14%;
+    --card-foreground: 40 20% 95%;
+    
+    --popover: 0 0% 14%;
+    --popover-foreground: 40 20% 95%;
+    
+    --primary: 125 30% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 40 20% 95%;
+    
+    --muted: 0 0% 18%;
+    --muted-foreground: 30 10% 65%;
+    
+    --accent: 125 30% 55%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 125 30% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text-primary);
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide any potential Supabase UI popup components globally */
+.supabase-ui-popup,
+.supabase-ui-modal,
+.supabase-ui-notification,
+[data-supabase-popup],
+[data-supabase-modal],
+.supabase-ui-overlay {
+  display: none !important;
+}
